@@ -28,7 +28,8 @@
     var container = h('div', { class: 'card-flat', style: { marginBottom: '14px' } });
     container.appendChild(h('p', { style: { fontWeight: '700', marginBottom: '10px' } }, index + 1 + '. ' + pytanie.tresc));
     var qr = window.App.components.questionRenderer.render(pytanie, {
-      onChange: function () {},
+      // Zadanie otwarte: przycisk sprawdzania pojawia się dopiero po odsłonięciu klucza i samoocenie.
+      onChange: function (o) { if (pytanie.typ === 'otwarte' && sprawdzBtn) sprawdzBtn.style.display = o && o.odslonieta ? '' : 'none'; },
     });
     container.appendChild(qr.node);
     var feedback = h('div', { style: { marginTop: '10px' } });
@@ -51,6 +52,7 @@
         sprawdzBtn.disabled = true;
       },
     });
+    if (pytanie.typ === 'otwarte') sprawdzBtn.style.display = 'none';
     container.appendChild(sprawdzBtn);
     container.appendChild(feedback);
     return container;
