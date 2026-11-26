@@ -33,6 +33,11 @@
         if (odpowiedz && odpowiedz[i] === correctIdx) poprawneLiczba++;
       });
       ulamek = poprawneLiczba / pary.length;
+    } else if (typ === 'otwarte') {
+      // Samoocena ucznia według kryteriów z klucza.
+      var kr = (odpowiedz && odpowiedz.kryteria) || [];
+      var n = (pytanie.kryteria || []).length || 1;
+      ulamek = kr.filter(Boolean).length / n;
     } else if (typ === 'gapfill' && pytanie.odpowiedziLuk) {
       var klucze = Object.keys(pytanie.odpowiedziLuk);
       var trafione = 0;

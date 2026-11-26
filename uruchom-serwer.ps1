@@ -14,7 +14,8 @@
 # pobierac wiele plikow rownoczesnie (tak jak robi to przy starcie aplikacji — dziesiatki plikow JS).
 
 param(
-  [int]$Port = 8878
+  [int]$Port = 8878,
+  [switch]$NoBrowser
 )
 
 $root = $PSScriptRoot
@@ -58,7 +59,7 @@ if ($lanIp) {
 }
 Write-Host "Zatrzymanie: Ctrl+C w tym oknie." -ForegroundColor Yellow
 
-try { Start-Process "http://localhost:$Port/" } catch {}
+if (-not $NoBrowser) { try { Start-Process "http://localhost:$Port/" } catch {} }
 
 # --- Obsluga pojedynczego polaczenia (uruchamiana rownolegle w watkach z puli) ---
 $handleClientScript = {

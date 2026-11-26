@@ -97,6 +97,7 @@
     DIAGRAM: 'diagram',
     TABLE: 'table',
     CHART: 'chart',
+    OTWARTE: 'otwarte', // zadanie otwarte z samooceną: odpowiedzWzorcowa + kryteria[]
   };
 
   window.App.content.POZIOMY = {

@@ -192,6 +192,73 @@
     return { getOdpowiedz: function () { return current; } };
   }
 
+  /**
+   * Zadanie otwarte (typ 'otwarte'): uczeń pisze odpowiedź, potem odsłania odpowiedź
+   * wzorcową i SAM zaznacza spełnione kryteria oceniania (jak w kluczu konkursowym).
+   * Pola pytania: odpowiedzWzorcowa: string, kryteria: string[] (każde kryterium = równa część punktów).
+   */
+  function renderOtwarte(pytanie, odpowiedz, opts, container) {
+    var kryteria = pytanie.kryteria || [];
+    var current = odpowiedz || { tekst: '', odslonieta: false, kryteria: kryteria.map(function () { return false; }) };
+    var area = h('textarea', {
+      rows: 5,
+      placeholder: 'Napisz swoją odpowiedź (pełnymi zdaniami, tak jak na konkursie)…',
+      style: { width: '100%', fontSize: '1rem', lineHeight: '1.5', padding: '10px', boxSizing: 'border-box' },
+      disabled: opts.zablokowane || current.odslonieta,
+      onInput: function (e) {
+        current.tekst = e.target.value;
+        opts.onChange(Object.assign({}, current));
+      },
+    });
+    area.value = current.tekst || '';
+    container.appendChild(area);
+    var ocena = h('div', {});
+    container.appendChild(ocena);
+
+    function pokazKlucz() {
+      ocena.innerHTML = '';
+      ocena.appendChild(
+        h('div', { class: 'card-flat', style: { marginTop: '12px', borderLeft: '4px solid var(--color-accent)' } },
+          h('div', { style: { fontWeight: '700', marginBottom: '6px' } }, 'Przykładowa poprawna odpowiedź'),
+          h('p', { class: 'mb-0' }, pytanie.odpowiedzWzorcowa || '')
+        )
+      );
+      if (kryteria.length) {
+        ocena.appendChild(h('div', { style: { fontWeight: '700', margin: '12px 0 6px' } }, 'Oceń się — zaznacz kryteria, które spełnia Twoja odpowiedź:'));
+        kryteria.forEach(function (kr, i) {
+          var cb = h('input', {
+            type: 'checkbox',
+            disabled: opts.zablokowane,
+            onChange: function (e) {
+              current.kryteria[i] = e.target.checked;
+              opts.onChange(Object.assign({}, current));
+            },
+          });
+          cb.checked = !!current.kryteria[i];
+          ocena.appendChild(h('label', { style: { display: 'flex', gap: '8px', alignItems: 'flex-start', margin: '6px 0', cursor: 'pointer' } }, cb, h('span', {}, kr)));
+        });
+      }
+    }
+
+    if (current.odslonieta || opts.pokazWynikTeraz) {
+      pokazKlucz();
+    } else if (!opts.zablokowane) {
+      ocena.appendChild(
+        h('button', {
+          class: 'btn btn-secondary',
+          style: { marginTop: '10px' },
+          onClick: function () {
+            current.odslonieta = true;
+            area.disabled = true;
+            opts.onChange(Object.assign({}, current));
+            pokazKlucz();
+          },
+        }, 'Pokaż odpowiedź wzorcową i oceń się')
+      );
+    }
+    return { getOdpowiedz: function () { return current; } };
+  }
+
   function render(pytanie, opts) {
     opts = opts || {};
     opts.onChange = opts.onChange || function () {};
@@ -208,6 +275,8 @@
       handle = renderMatching(pytanie, opts.odpowiedzPoczatkowa, opts, interactionArea);
     } else if (pytanie.typ === 'gapfill') {
       handle = renderGapfill(pytanie, opts.odpowiedzPoczatkowa, opts, interactionArea);
+    } else if (pytanie.typ === 'otwarte') {
+      handle = renderOtwarte(pytanie, opts.odpowiedzPoczatkowa, opts, interactionArea);
     } else if (pytanie.typ === 'ordering') {
       handle = renderOrdering(pytanie, opts.odpowiedzPoczatkowa, opts, interactionArea);
     } else {
