@@ -121,12 +121,11 @@
     var kol = opcje.naKolumny || Math.min(4, kroki.length);
     var gap = 34;
     var boxW = Math.floor((w - 40 - gap * (kol - 1)) / kol);
-    var znakow = Math.floor(boxW / 6.6);
     var bloki = kroki.map(function (kr) {
       var nag = Array.isArray(kr) ? kr[0] : kr;
       var opis = Array.isArray(kr) ? kr[1] : '';
-      var ln = zawin(nag, znakow - 2);
-      var lo = opis ? zawin(opis, znakow + 2) : [];
+      var ln = zawin(nag, Math.floor((boxW - (opcje.numeruj !== false ? 40 : 16)) / 7.2));
+      var lo = opis ? zawin(opis, Math.floor((boxW - 12) / 5.9)) : [];
       return { nag: ln, opis: lo, h: 18 + ln.length * 16 + lo.length * 14 + 10 };
     });
     var wiersze = Math.ceil(bloki.length / kol);
@@ -154,7 +153,7 @@
         var ty = y + 20;
         if (opcje.numeruj !== false) inner += k.text(x + 8, ty, String(i + 1) + '.', { weight: 800, size: 12, fill: kolor[1] });
         bloki[i].nag.forEach(function (ln, j) {
-          inner += k.text(x + boxW / 2 + (opcje.numeruj !== false ? 6 : 0), ty + j * 16, ln, { anchor: 'middle', weight: 700, size: 12.5 });
+          inner += k.text(x + boxW / 2 + (opcje.numeruj !== false ? 8 : 0), ty + j * 16, ln, { anchor: 'middle', weight: 700, size: 12.5 });
         });
         ty += bloki[i].nag.length * 16;
         bloki[i].opis.forEach(function (ln, j) {

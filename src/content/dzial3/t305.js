@@ -62,7 +62,7 @@
     },
     diagramy: {
       'd-t305-serce': function (k) {
-        var w = 680, h = 400;
+        var w = 680, h = 420;
         var inner = k.frameTitle(w, 'Budowa serca (schemat, widok od przodu)');
         // Uwaga: na schemacie od przodu prawa strona serca jest po lewej stronie rysunku.
         inner += k.rect(150, 70, 160, 100, { fill: '#e5f0f7', stroke: '#2a6f97' }); // prawy przedsionek
@@ -78,8 +78,9 @@
         inner += k.text(410, 278, '(najgrubsza ściana)', { anchor: 'middle', size: 10.5 });
         inner += k.leader(200, 175, 110, 200, 1);
         inner += k.leader(450, 175, 540, 200, 2);
-        inner += k.leader(310, 300, 330, 360, 3);
-        inner += k.multilineText(30, 360, ['1 — zastawka trójdzielna   2 — zastawka dwudzielna (mitralna)', '3 — przegroda międzykomorowa (oddziela krew odtlenowaną od utlenowanej)'], { size: 11.5, lineHeight: 17 });
+        inner += k.line(320, 180, 320, 330, { strokeWidth: 3, stroke: '#3a4a43' });
+        inner += k.leader(320, 330, 320, 352, 3);
+        inner += k.multilineText(30, 385, ['1 — zastawka trójdzielna   2 — zastawka dwudzielna (mitralna)', '3 — przegroda międzykomorowa (oddziela krew odtlenowaną od utlenowanej)'], { size: 11.5, lineHeight: 17 });
         inner += k.text(w / 2, 50, 'Niebieski — krew odtlenowana, czerwony — krew utlenowana', { anchor: 'middle', size: 11, fill: '#5b6b64' });
         return k.svg(w, h, inner);
       },
