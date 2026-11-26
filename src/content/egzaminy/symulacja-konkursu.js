@@ -4,8 +4,8 @@
 
   register.egzamin({
     id: 'egz-konkurs-01',
-    typ: 'konkursowy',
-    tytul: 'Symulacja I etapu (szkolnego) konkursu kuratoryjnego z biologii',
+    typ: 'probny',
+    tytul: 'Powtórka I etapu — dawna symulacja etapu szkolnego (60 min)',
     opis:
       'Pełna symulacja arkusza konkursowego — 40 punktów, 60 minut. Pytania obejmują oba działy (Organizacja i chemizm życia oraz Różnorodność życia), różne poziomy trudności oraz różnorodne typy zadań: wybór odpowiedzi, prawda/fałsz, dopasowywanie, uzupełnianie luk, ustalanie kolejności, analizę schematów, tabel i wykresów. Rozwiąż arkusz w jednym podejściu, tak jak podczas prawdziwego konkursu.',
     limitCzasuMin: 60,

@@ -5,7 +5,7 @@
   register.egzamin({
     id: 'egz-probny-podstawowy',
     typ: 'probny',
-    tytul: 'Egzamin próbny — poziom podstawowy',
+    tytul: 'Powtórka I etapu — poziom podstawowy',
     opis: 'Zestaw skupiony na pytaniach łatwych i średnich z obu działów — dobry start przed trudniejszymi egzaminami próbnymi.',
     limitCzasuMin: 35,
     maxPunkty: 28,
@@ -20,7 +20,7 @@
   register.egzamin({
     id: 'egz-probny-pelny-zakres',
     typ: 'probny',
-    tytul: 'Egzamin próbny — pełny zakres',
+    tytul: 'Powtórka I etapu — pełny zakres działów I–II',
     opis: 'Zestaw obejmujący wszystkie poziomy trudności i szeroki przekrój tematów z obu działów — najlepszy sprawdzian ogólnej gotowości.',
     limitCzasuMin: 45,
     maxPunkty: 35,
@@ -35,7 +35,7 @@
   register.egzamin({
     id: 'egz-probny-trudny',
     typ: 'probny',
-    tytul: 'Egzamin próbny — poziom trudny i konkursowy',
+    tytul: 'Powtórka I etapu — poziom trudny i konkursowy',
     opis: 'Wymagający zestaw złożony głównie z pytań trudnych i konkursowych — sprawdź się przed właściwą symulacją konkursu.',
     limitCzasuMin: 45,
     maxPunkty: 35,

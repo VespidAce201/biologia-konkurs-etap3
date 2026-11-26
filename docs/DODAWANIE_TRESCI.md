@@ -131,3 +131,40 @@ Każdy nowy plik z treścią musi zostać dodany jako `<script src="...">` w `in
 ## 9. Weryfikacja
 
 Po dodaniu treści otwórz aplikację i sprawdź w konsoli przeglądarki (F12) linię `[BioKonkurs] Załadowano treści: ...` — pokazuje liczbę zarejestrowanych działów/tematów/lekcji/pytań/fiszek. Jeśli użyjesz zduplikowanego `id`, w konsoli pojawi się ostrzeżenie `[content] Duplikat id w ...`.
+
+## 10. Format „jeden temat = jeden plik” (działy III–VII)
+
+Treści dodane w wersji na III etap mają prostszy format: cały temat (lekcja, pytania, fiszki, diagramy) jest w jednym pliku `src/content/dzialN/tXXX.js`:
+
+```js
+(function () {
+  'use strict';
+  window.App.content.temat('t302', 'd3', {
+    lekcja: { tytul, wprowadzenie, sekcje: [...], pojecia, zapamietajRoznice, uwazajNa, musiszWiedziec },
+    diagramy: {
+      'd-t302-budowa': function (k, s) { return s.przeplyw('Tytuł', ['Krok 1', ['Krok 2', 'opis']]); },
+    },
+    pytania: [ { typ: 'single', poziom: 'latwy', tresc: '...', opcje: [...], poprawna: 0, wyjasnienie: '...' } ],
+    fiszki: [ ['przód', 'tył'] ],
+  });
+})();
+```
+
+- `id` pytań (`p-t302-01`, …), fiszek i lekcji oraz pola `dzialId`/`tematId` nadawane są automatycznie (`src/content/pomocnicze.js`).
+- Pytaniami kontrolnymi lekcji są dwa pierwsze pytania, a diagramami lekcji — wszystkie diagramy tematu (chyba że podasz własne listy).
+- Funkcja diagramu dostaje `k` (svgKit) i `s` — gotowe szablony: `s.przeplyw(tytul, kroki, opcje)`, `s.karty(tytul, [[nagłówek, opis]], opcje)`, `s.tabela(tytul, kolumny, wiersze, opcje)`.
+- Po dodaniu pliku dopisz `<script>` w `index.html` w bloku „Treść: działy III–VII” (przed znacznikiem `<!-- /TRESC-III-ETAP -->`).
+
+## 11. Zadanie otwarte z samooceną (`typ: 'otwarte'`)
+
+```js
+{
+  typ: 'otwarte', poziom: 'konkursowy', punkty: 2,
+  tresc: 'Wyjaśnij, dlaczego…',
+  odpowiedzWzorcowa: 'Przykładowa pełna odpowiedź.',
+  kryteria: ['Kryterium za 1. punkt', 'Kryterium za 2. punkt'],
+  wyjasnienie: 'Komentarz po sprawdzeniu.',
+}
+```
+
+Uczeń wpisuje odpowiedź, klika „Pokaż odpowiedź wzorcową i oceń się” i zaznacza spełnione kryteria. Wynik = (liczba zaznaczonych kryteriów / liczba kryteriów) × punkty. W quizie i lekcji przycisk „Sprawdź odpowiedź” pojawia się dopiero po odsłonięciu klucza.

@@ -14,6 +14,16 @@
     var main = h('div', { class: 'app-main' });
     root.appendChild(main);
 
+    // Termin III etapu wg terminarza (lubelskie 2026/2027) — warto sprawdzić na stronie kuratorium.
+    var DATA_ETAPU = new Date(2027, 1, 24); // 24 lutego 2027 (godz. 10:00)
+    function odliczanie() {
+      var dzis = new Date();
+      dzis.setHours(0, 0, 0, 0);
+      var dni = Math.round((DATA_ETAPU - dzis) / 86400000);
+      var tekst = dni > 1 ? 'Do III etapu zostało ' + dni + ' dni (24 lutego 2027).' : dni === 1 ? 'III etap już jutro! Powodzenia!' : dni === 0 ? 'Dziś III etap — powodzenia!' : 'III etap odbył się 24 lutego 2027.';
+      return h('p', { style: { margin: '6px 0 0', fontWeight: '700', color: 'var(--color-accent)' } }, '⏳ ' + tekst);
+    }
+
     var dane = statsEngine.pelnePodsumowanie();
     var poziomInfo = gamificationRepo.poziomZXp(dane.gamifikacja.xp);
 
@@ -21,7 +31,7 @@
       h(
         'div',
         { class: 'flex items-center justify-between flex-wrap gap-16', style: { marginBottom: '20px' } },
-        h('div', {}, h('h1', { class: 'mb-0' }, 'Cześć! 👋'), h('p', { class: 'text-muted mb-0' }, 'Oto Twój panel nauki do III etapu (wojewódzkiego) konkursu z biologii.')),
+        h('div', {}, h('h1', { class: 'mb-0' }, 'Cześć! 👋'), h('p', { class: 'text-muted mb-0' }, 'Oto Twój panel nauki do III etapu (wojewódzkiego) konkursu z biologii.'), odliczanie()),
         h(
           'div',
           { class: 'flex items-center gap-12' },

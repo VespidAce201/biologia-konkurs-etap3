@@ -1,99 +1,50 @@
-# BioKonkurs
+# BioKonkurs III etap
 
-Kompleksowa aplikacja do przygotowania ucznia szkoły podstawowej do **I etapu (szkolnego) konkursu kuratoryjnego z biologii**.
+Aplikacja do przygotowania ucznia szkoły podstawowej do **III etapu (wojewódzkiego) Konkursu Przedmiotowego z Biologii Lubelskiego Kuratora Oświaty**, rok szkolny 2026/2027. To osobna wersja aplikacji [BioKonkurs](https://vespidace201.github.io/biologia-konkurs/) z I etapu, zbudowana tak samo, z rozszerzoną treścią.
 
-## 🌐 Strona na żywo
+## Zakres materiału (wg regulaminu kuratorium)
 
-**https://vespidace201.github.io/biologia-konkurs/**
+Źródło: Kuratorium Oświaty w Lublinie, „Część II — zakres wymagań 2026-2027”, rozdział 9 „Konkurs biologiczny”.
 
-Otwórz ten link w dowolnej przeglądarce (komputer, telefon, tablet) — działa od razu, bez instalacji. Na telefonie możesz dodatkowo dodać go do ekranu głównego (menu przeglądarki → „Zainstaluj aplikację" / „Dodaj do ekranu początkowego"), żeby otwierał się jak zwykła aplikacja, w pełnym ekranie.
+- **III etap: 90 minut, 40 punktów**, zadania zamknięte i otwarte. Termin wg terminarza: **24 lutego 2027 r.** (sprawdź komunikaty kuratorium).
+- Obowiązują treści I i II etapu oraz genetyka, ewolucja, ekologia i ochrona środowiska, a do tego **treści poszerzone** (ponad podstawę programową).
+- Literatura: podręczniki SP, atlas WSiP „Biologia 5–6”, „Atlas anatomiczny. Tajemnice ciała” (Nowa Era), „Biologia Campbella” (treści poszerzone).
 
-Zakres merytoryczny: **Dział I — Organizacja i chemizm życia** oraz **Dział II — Różnorodność życia** (klasyfikacja organizmów, wirusy, bakterie, rośliny, grzyby, zwierzęta bezkręgowe i kręgowe), zgodnie z podstawą programową biologii dla szkoły podstawowej.
+| Dział w aplikacji | Zakres | Tematy |
+|---|---|---|
+| I. Organizacja i chemizm życia | I etap | 17 |
+| II. Różnorodność życia | I etap | 21 |
+| III. Organizm człowieka | II etap (+ hierarchiczna budowa organizmu z treści poszerzonych) | 13 |
+| IV. Genetyka | III etap | 5 |
+| V. Ewolucja życia | III etap | 3 |
+| VI. Ekologia i ochrona środowiska | III etap | 6 |
+| VII. Treści poszerzone | tylko III etap | 9 |
 
-## Najważniejsze zasady projektu
+## Co zawiera
 
-- **Zero AI / zero API.** Aplikacja nie łączy się z żadnym zewnętrznym serwisem, nie wymaga kluczy API i nie generuje treści przez model językowy. Wszystkie lekcje, pytania, fiszki, wyjaśnienia i diagramy są przygotowane wcześniej i przechowywane lokalnie w kodzie źródłowym.
-- **Zero instalacji.** Aplikacja to czysty HTML/CSS/JavaScript — **bez** Node.js, npm, bundlera, frameworka czy jakiegokolwiek kroku budowania.
-- **Postęp lokalnie w przeglądarce.** Ukończone lekcje, wyniki quizów, fiszki, XP itd. zapisywane są w `localStorage` przeglądarki, na urządzeniu, z którego korzystasz — bez konta, bez chmury. Każda przeglądarka/urządzenie ma swój osobny postęp.
+- **73 lekcje** (37 z I etapu + 36 nowych): pojęcia, „Uważaj na…”, „Zapamiętaj różnicę”, schematy, pytania kontrolne.
+- **Ok. 990 pytań** (406 nowych) w 11 typach — w tym nowy typ **zadanie otwarte z samooceną**: uczeń pisze odpowiedź, odsłania odpowiedź wzorcową i zaznacza spełnione kryteria, jak w kluczu konkursowym.
+- **Ok. 780 fiszek** z systemem powtórek.
+- **3 pełne symulacje III etapu** (arkusze A, B, C — 40 pkt / 90 min) i **4 sprawdziany działowe** (człowiek, genetyka i ewolucja, ekologia, treści poszerzone) + zestawy powtórkowe z I etapu.
+- Odliczanie dni do III etapu na panelu głównym.
+- Wszystko, co było w wersji na I etap: quizy, moduł doświadczeń, analiza danych, budowa → funkcja, statystyki, odznaki, ciemny motyw, praca offline.
 
-## Jak uruchomić aplikację
+## Jak uruchomić
 
-### Sposób 1 — strona internetowa (zalecane)
+**Lokalnie:** dwuklik na `uruchom.bat` (albo `powershell -ExecutionPolicy Bypass -File uruchom-serwer.ps1`). Aplikacja otworzy się pod adresem `http://localhost:8878` (port inny niż w wersji na I etap — obie mogą działać jednocześnie). Można też otworzyć `index.html` bezpośrednio w przeglądarce.
 
-Wejdź na **https://vespidace201.github.io/biologia-konkurs/** — to wszystko, działa na każdym urządzeniu z przeglądarką.
+**Jako strona (po opublikowaniu na GitHub Pages):** `https://vespidace201.github.io/biologia-konkurs-etap3/` — działa na telefonie, można ją zainstalować jako aplikację (menu przeglądarki → „Zainstaluj aplikację” / „Dodaj do ekranu początkowego”).
 
-### Sposób 2 — lokalnie, bez internetu
+## Współistnienie z aplikacją na I etap
 
-Jeśli wolisz mieć aplikację całkowicie offline (bez żadnego dostępu do sieci), można ją też uruchomić lokalnie z tego samego kodu:
+Obie aplikacje mogą działać pod tym samym adresem `vespidace201.github.io`, dlatego ta wersja ma:
 
-Otwórz plik [`index.html`](index.html) bezpośrednio w przeglądarce (Chrome, Edge lub Firefox) — dwuklik w Eksploratorze Windows, albo przeciągnij plik na okno przeglądarki. Jeśli przeglądarka blokuje skrypty przy otwieraniu pliku z dysku, uruchom dołączony, w pełni lokalny serwer (nie wymaga Node.js ani Pythona — korzysta wyłącznie z wbudowanego w Windows PowerShell):
+- osobny klucz zapisu postępu (`bio_konkurs_etap3_v1__` w `localStorage`) — postęp z I etapu się nie miesza,
+- osobną pamięć offline (cache `biokonkurs-etap3-…`); service worker usuwa tylko własne stare cache,
+- osobny identyfikator aplikacji PWA, nazwę „BioKonkurs III” i kolor motywu.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File uruchom-serwer.ps1
-```
+## Dla twórców treści
 
-Serwer wystartuje pod adresem `http://localhost:8877` i automatycznie otworzy przeglądarkę. Działa całkowicie lokalnie — nie wymaga internetu. Aby zatrzymać serwer, zamknij okno PowerShell lub wciśnij `Ctrl+C`.
+Nowe tematy (działy III–VII) mają format „jeden temat = jeden plik”: `src/content/dzialN/tXXX.js`, oparty na funkcji `App.content.temat(...)` z `src/content/pomocnicze.js`. Funkcja sama nadaje identyfikatory pytań i fiszek, rejestruje lekcję i diagramy. Gotowe szablony schematów: `schemat.przeplyw`, `schemat.karty`, `schemat.tabela`. Szczegóły: [`docs/DODAWANIE_TRESCI.md`](docs/DODAWANIE_TRESCI.md) i [`docs/ARCHITEKTURA.md`](docs/ARCHITEKTURA.md).
 
-## Instalacja jako aplikacja na telefonie (PWA)
-
-Aplikację można zainstalować na telefonie jako samodzielną „appkę" — z ikoną na ekranie głównym i uruchamianiem w pełnym ekranie, bez paska adresu przeglądarki. To tzw. **PWA (Progressive Web App)** — nie ma jej w Google Play/App Store, ale instaluje się i działa jak zwykła aplikacja.
-
-**Najprościej:** na telefonie wejdź na **https://vespidace201.github.io/biologia-konkurs/**, a potem:
-
-- **Android (Chrome)**: dotknij menu (⋮) → **„Zainstaluj aplikację"** albo **„Dodaj do ekranu głównego"**.
-- **iPhone (Safari)**: dotknij ikonę udostępniania (□↑) → **„Dodaj do ekranu początkowego"**.
-
-Ponieważ to prawdziwa strona internetowa, działa to z dowolnego miejsca (nie tylko w domowym Wi-Fi) i nie wymaga włączonego komputera. Aplikacja zawiera też mechanizm (service worker) buforujący treść po pierwszym wczytaniu, dzięki czemu nauka, quizy i zapisywanie postępu działają dalej nawet bez internetu — internet jest potrzebny tylko za pierwszym razem, żeby ją wczytać.
-
-### Alternatywa: instalacja z wersji lokalnej (bez internetu w ogóle)
-
-Jeśli wolisz korzystać z lokalnie uruchomionej wersji (Sposób 2 wyżej) zamiast strony internetowej, telefon i komputer muszą być w tej samej sieci — albo w tym samym Wi-Fi, albo połączone przez prywatny VPN (np. [Tailscale](https://tailscale.com)), jeśli chcesz mieć do niej dostęp spoza domu. W takim wypadku instalujesz PWA z adresu, pod którym działa lokalny serwer (np. `http://192.168.x.x:8877/` albo adres Tailscale), a nie z adresu powyżej.
-
-## "Budowanie wersji produkcyjnej"
-
-Ponieważ aplikacja nie ma kroku kompilacji/bundlowania, **cały folder projektu JEST już gotową wersją produkcyjną**. Aby przekazać aplikację uczniowi:
-
-1. Skopiuj cały folder `biologia-konkurs` (np. na pendrive, dysk sieciowy albo do chmury plikowej).
-2. Odbiorca otwiera `index.html` — to wszystko. Żadnej instalacji, kompilacji ani dostępu do internetu.
-
-Folder można też opcjonalnie spakować do `.zip` przed przekazaniem — po rozpakowaniu działa tak samo.
-
-## Postęp i dane ucznia
-
-Postęp (ukończone lekcje, wyniki quizów i egzaminów, stan fiszek, punkty XP, odznaki) jest zapisywany w `localStorage` przeglądarki, osobno dla każdej przeglądarki/profilu użytkownika na danym komputerze. Nie ma kont ani synchronizacji — to celowe, zgodne z zasadą działania w pełni lokalnego. Wyczyszczenie danych przeglądarki (historii/danych stron) usunie też postęp w aplikacji.
-
-## Dokumentacja
-
-- [`docs/ARCHITEKTURA.md`](docs/ARCHITEKTURA.md) — architektura aplikacji, warstwy, przepływ danych
-- [`docs/DODAWANIE_TRESCI.md`](docs/DODAWANIE_TRESCI.md) — jak dodać nowe lekcje, pytania, fiszki i grafiki/diagramy
-- [`docs/TESTOWANIE.md`](docs/TESTOWANIE.md) — zakres wykonanych testów
-
-## Zakres treści (stan obecny)
-
-- **37 pełnych lekcji** (wszystkie tematy Działu I i Działu II z podstawy programowej) z pojęciami, sekcjami „Uważaj na…”/„Zapamiętaj różnicę” i pytaniami kontrolnymi.
-- **586 pytań** obejmujących 10 typów zadań i wszystkie 4 poziomy trudności.
-- **391 fiszek** z lokalnym systemem powtórek.
-- **61 ręcznie rysowanych diagramów/schematów SVG** (budowa komórek, tkanek, organizmów, cykle rozwojowe, drzewa klasyfikacyjne).
-- **9 scenariuszy doświadczeń biologicznych**, **17 ćwiczeń analizy danych** (wykresy/tabele/diagramy) i **20 ćwiczeń „budowa → funkcja”**.
-- **6 gotowych egzaminów**: 5 zestawów próbnych o różnym poziomie trudności i zakresie oraz pełna symulacja I etapu konkursu (40 punktów / 60 minut).
-- **17 zdefiniowanych odznak** w systemie gamifikacji.
-
-## Funkcje aplikacji
-
-- **Nauka z lekcji** — pełny materiał teoretyczny podzielony na działy/tematy, z pojęciami, sekcjami „Uważaj na…” i „Zapamiętaj różnicę”, diagramami i pytaniami kontrolnymi.
-- **Fiszki** z lokalnym systemem powtórek (uproszczony algorytm typu spaced repetition).
-- **Quiz** z konfigurowalnym zakresem (dział/temat/poziom trudności), obsługujący 10 typów pytań: jednokrotny wybór, wielokrotny wybór, prawda/fałsz, dopasowywanie, uzupełnianie luk, ustalanie kolejności, rozpoznawanie na ilustracji/diagramie, analiza tabeli, analiza wykresu.
-- **Moduł doświadczeń biologicznych** — trening formułowania problemu badawczego, hipotezy, doboru prób kontrolnej/badawczej, zmiennych, przewidywania i analizy wyników oraz wykrywania błędów metodologicznych.
-- **Moduł analizy danych** — trening czytania wykresów, tabel, diagramów i danych liczbowych.
-- **Moduł „Budowa → funkcja”** — trening rozumowania: cecha budowy → jej funkcja → korzyść dla organizmu.
-- **Egzaminy próbne** oraz **pełna symulacja konkursu** (40 punktów / 60 minut) z licznikiem czasu, nawigacją między pytaniami, oznaczaniem pytań flagą oraz szczegółową analizą wyniku po zakończeniu.
-- **System powtórek błędów** — nietrafione pytania trafiają do kolejki powtórek.
-- **Statystyki i postępy** — postęp ogólny i per dział, skuteczność, słabe/mocne tematy, czas nauki, historia wyników.
-- **Gamifikacja** — punkty XP, poziomy, odznaki, seria dni nauki, cele dzienne/tygodniowe.
-- **System rekomendacji oparty na regułach** (bez AI) — podpowiada, co powtórzyć na podstawie wyników.
-- **Jasny/ciemny motyw** (podąża też za ustawieniem systemowym).
-- **Instalacja jako aplikacja na telefonie (PWA)** — ikona na ekranie głównym, pełny ekran, działanie offline po pierwszym wczytaniu (zobacz sekcję „Instalacja jako aplikacja na telefonie" wyżej).
-
-## Wymagania
-
-Dowolna nowoczesna przeglądarka (Chrome, Edge, Firefox). Brak wymagań co do systemu operacyjnego, Node.js, Pythona czy internetu.
+Zasady jak w wersji na I etap: zero AI i zewnętrznych API, zero instalacji (czysty HTML/CSS/JS), postęp zapisywany tylko lokalnie w przeglądarce.

@@ -42,3 +42,12 @@ Aplikacja została przetestowana ręcznie w przeglądarce (Chromium) w trakcie b
 
 - Brak automatycznych testów jednostkowych (środowisko nie ma Node.js/npm, więc nie użyto frameworka testowego typu Jest) — całość zweryfikowano manualnie w przeglądarce, obejmując wszystkie kluczowe ścieżki użytkownika.
 - Testy wykonywano w jednej przeglądarce (Chromium w sandboxie). Zalecana dodatkowa weryfikacja w Firefoksie przed szerszym wdrożeniem, choć kod nie używa żadnych API specyficznych dla jednej przeglądarki.
+
+## Wersja na III etap (listopad 2026)
+
+Sprawdzone w przeglądarce (Chromium, lokalny serwer):
+
+- Automatyczny walidator treści (uruchamiany w konsoli): każde pytanie ma poprawny indeks odpowiedzi, dopasowania bez powtórzeń, luki zgodne z kluczami, istniejące diagramy; brak zduplikowanych identyfikatorów; wszystkie diagramy lekcji się renderują; suma punktów każdego egzaminu równa `maxPunkty` (symulacje: 40/40).
+- Przegląd wizualny ręcznie rysowanych schematów (skóra, kość, serce, układ moczowy, neuron, oko, DNA, sieć troficzna, piramidy, tolerancja, aminokwas, ATP, pantofelek, skrzyp i in.).
+- Zadanie otwarte w quizie: przycisk „Sprawdź” ukryty do czasu odsłonięcia klucza; 2 z 3 kryteriów → 2/3 pkt.
+- Symulacja III etapu (arkusz A): licznik 90:00, losowa kolejność pytań, zachowanie stanu zadania otwartego przy przechodzeniu między pytaniami, zakończenie arkusza i analiza wyniku per dział.
